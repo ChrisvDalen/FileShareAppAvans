@@ -1,6 +1,6 @@
 package com.mydaytodo.sfa.asset.controller;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -24,7 +24,7 @@ public class HealthCheckControllerTest {
     private HealthCheckController healthCheckController;
     @BeforeEach
     void setup() {
-        JacksonTester.initFields(this, new ObjectMapper());
+        JacksonTester.initFields(this, new JsonMapper());
         mockMvc = MockMvcBuilders.standaloneSetup(healthCheckController).build();
     }
 

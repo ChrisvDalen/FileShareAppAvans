@@ -1,5 +1,6 @@
 package com.mydaytodo.sfa.asset.model;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.mydaytodo.sfa.asset.model.db.Schedule;
 import lombok.*;
@@ -10,7 +11,7 @@ import java.util.List;
 
 @Data
 @AllArgsConstructor
-@NoArgsConstructor
+@NoArgsConstructor(onConstructor_ = @JsonCreator) // stops Jackson 3 from picking the all-args constructor
 @Slf4j
 @ToString
 @Builder

@@ -183,9 +183,11 @@ export const FileBrowser = () => {
             <Dialog
                 open={dialogOpen}
                 onClose={closeDialog}
-                PaperProps={{
-                    component: 'form',
-                    onSubmit: shareFile
+                slotProps={{
+                    paper: {
+                        component: 'form',
+                        onSubmit: shareFile
+                    }
                 }}>
                 <DialogTitle> Share File</DialogTitle>
                 <DialogContent sx={{

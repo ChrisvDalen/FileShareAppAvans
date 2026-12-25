@@ -1,6 +1,6 @@
 package com.mydaytodo.sfa.asset.controller;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import com.mydaytodo.sfa.asset.TestUtils;
 import com.mydaytodo.sfa.asset.error.Validator;
 import com.mydaytodo.sfa.asset.model.CreateScheduleRequest;
@@ -53,7 +53,7 @@ public class ScheduleControllerTest {
 
     @BeforeEach
     void populate() {
-        JacksonTester.initFields(this, new ObjectMapper());
+        JacksonTester.initFields(this, new JsonMapper());
         mockMvc = MockMvcBuilders.standaloneSetup(scheduleController).build();
     }
 

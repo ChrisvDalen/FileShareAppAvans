@@ -212,7 +212,9 @@ export const FileList = (props) => {
         }}>
             <Box>
                 {cookies.user && showFiles && userFiles != null && userFiles.length > 0 ? (
-                    <Box p={2} gap={2} sx={{
+                    <Box sx={{
+                        p: 2,
+                        gap: 2,
                         display: "flex",
                         flexDirection: "column",
                         alignItems: "center",
@@ -261,9 +263,11 @@ export const FileList = (props) => {
                         ))}
                     </Box>
                 ) : (
-                    <Box gap={2} sx={{ marginBottom: 5 }}>
+                    <Box sx={{ gap: 2, marginBottom: 5 }}>
                         {userFiles !== null && userFiles.length === 0 ? (
-                            <Box p={2} gap={2} sx={{
+                            <Box sx={{
+                                p: 2,
+                                gap: 2,
                                 display: "flex",
                                 flexDirection: "column",
                                 alignItems: "center",
@@ -282,7 +286,7 @@ export const FileList = (props) => {
                                 </Button>
                             </Box>
                         ) : (
-                            <Box gap={2}>
+                            <Box sx={{ gap: 2 }}>
                                 <Button
                                     data-test="showFiles"
                                     variant="contained"
@@ -311,9 +315,11 @@ export const FileList = (props) => {
             <Dialog
                 open={dialogOpen}
                 onClose={closeDialog}
-                PaperProps={{
-                    component: 'form',
-                    onSubmit: shareFile
+                slotProps={{
+                    paper: {
+                        component: 'form',
+                        onSubmit: shareFile
+                    }
                 }}>
                 <DialogTitle> Share File</DialogTitle>
                 <DialogContent className="Flex-column-layout">
@@ -343,9 +349,11 @@ export const FileList = (props) => {
             </Dialog>
             <Dialog open={scheduleDialogOpen}
                 onClose={scheduleDialogClose}
-                PaperProps={{
-                    component: 'form',
-                    onSubmit: scheduleDialogClose
+                slotProps={{
+                    paper: {
+                        component: 'form',
+                        onSubmit: scheduleDialogClose
+                    }
                 }}>
                 <DialogTitle> Schedule </DialogTitle>
                 <DialogContent>

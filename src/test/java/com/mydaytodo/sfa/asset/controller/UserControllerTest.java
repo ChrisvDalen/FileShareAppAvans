@@ -1,6 +1,6 @@
 package com.mydaytodo.sfa.asset.controller;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import com.mydaytodo.sfa.asset.TestUtils;
 import com.mydaytodo.sfa.asset.error.Validator;
 import com.mydaytodo.sfa.asset.model.CreateUserRequest;
@@ -66,7 +66,7 @@ public class UserControllerTest {
                 .isSocialLoginGoogle(false)
                 .build();
 
-        JacksonTester.initFields(this, new ObjectMapper());
+        JacksonTester.initFields(this, new JsonMapper());
         mockMvc = MockMvcBuilders.standaloneSetup(userController).build();
     }
 

@@ -1,6 +1,6 @@
 package com.mydaytodo.sfa.asset.controller;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import com.mydaytodo.sfa.asset.TestUtils;
 import com.mydaytodo.sfa.asset.model.AuthRequest;
 import com.mydaytodo.sfa.asset.model.GoogleUserInfoRequest;
@@ -43,7 +43,7 @@ public class AuthControllerTest {
 
     @BeforeEach
     void setup() {
-        JacksonTester.initFields(this, new ObjectMapper());
+        JacksonTester.initFields(this, new JsonMapper());
         mockMvc = MockMvcBuilders.standaloneSetup(authController)
                 .build();
         authRequest = AuthRequest.builder().username("xc").password("xc").build();

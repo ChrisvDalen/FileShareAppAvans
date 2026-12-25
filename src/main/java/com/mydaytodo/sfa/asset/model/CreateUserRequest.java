@@ -1,6 +1,7 @@
 package com.mydaytodo.sfa.asset.model;
 
 import com.amazonaws.util.StringUtils;
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.mydaytodo.sfa.asset.model.db.FileUser;
 import lombok.*;
 
@@ -15,7 +16,7 @@ import lombok.extern.slf4j.Slf4j;
 @AllArgsConstructor
 @Builder
 @ToString
-@NoArgsConstructor
+@NoArgsConstructor(onConstructor_ = @JsonCreator) // stops Jackson 3 from picking the all-args constructor
 public class CreateUserRequest {
 
     private String name;

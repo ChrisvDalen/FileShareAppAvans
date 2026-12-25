@@ -10,7 +10,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
-import org.socialsignin.spring.data.dynamodb.repository.config.EnableDynamoDBRepositories;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Bean;
@@ -23,7 +22,6 @@ import org.springframework.stereotype.Component;
 @NoArgsConstructor
 @Component
 @ConfigurationProperties(prefix = "aws")
-@EnableDynamoDBRepositories(basePackages = "com.mydaytodo.sfa.asset.repository")
 @Slf4j
 public class AWSConfig {
 

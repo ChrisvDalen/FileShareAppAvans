@@ -142,13 +142,13 @@ export const UserAuth = (props) => {
             >
             </TextField>
             {loginError ?
-                <Box p={1}>
+                <Box sx={{ p: 1 }}>
                     <Alert variant="outlined" severity="error">
                         Error!!! Are you sure you entered the right username and password?
                     </Alert>
                 </Box>
                 : <>{""}</>}
-            <Box gap={1} sx={{ display: "flex", flexDirection: "row" }}>
+            <Box sx={{ gap: 1, display: "flex", flexDirection: "row" }}>
                 <Box>
                     <Button
                         size="small"
@@ -166,8 +166,8 @@ export const UserAuth = (props) => {
                         onClick={createNewAccount}> New Account? </Button>
                 </Box>
             </Box>
-            <Box p={1} m={1}>
-                <Box m={1}><Button variant="contained"
+            <Box sx={{ p: 1, m: 1 }}>
+                <Box sx={{ m: 1 }}><Button variant="contained"
                     onClick={glogin}
                     startIcon={<GoogleIcon />}> Google Login</Button> </Box>
             </Box>
@@ -184,8 +184,10 @@ export const UserAuth = (props) => {
                 <Box sx={{
                     display: "flex",
                     flexDirection: "column",
-                    alignItems: "center"
-                }} id="avatar" gap={1} p={1}>
+                    alignItems: "center",
+                    gap: 1,
+                    p: 1
+                }} id="avatar">
                     <Tooltip title={cookies.user.name}>
                         <Avatar src={profileImage}
                             alt={username}

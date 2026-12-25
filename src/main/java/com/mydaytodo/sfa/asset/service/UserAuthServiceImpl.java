@@ -13,6 +13,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.stereotype.Service;
+import org.springframework.util.Assert;
 
 import java.util.ArrayList;
 
@@ -39,6 +40,8 @@ public class UserAuthServiceImpl implements UserDetailsService {
     }
     public void addUser(FileUser assetUser) {
         log.info("User object = [ {} ]", assetUser.toString());
+        // Spring Security 7 accepts a null password here, earlier versions rejected it
+        Assert.notNull(assetUser.getPassword(), "password cannot be null");
         UserDetails userDetails = User.withUsername(assetUser.getUsername())
                         .password(assetUser.getPassword())
                                 .roles("ADMIN", "USER")
