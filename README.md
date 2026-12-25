@@ -37,7 +37,7 @@ The app is built using
 |--------------| ------- |------------------------------------------------------------|
 | --------     | **Backend** | -------                                                    |
 | Java 17      | Spring Boot    | spring-boot-starter-mail, security, webflux, oauth2-client |
-| -            | -    | spring-data-dynamodb                                       |
+| -            | -    | aws-java-sdk-dynamodb                                      |
 | -            | -    | springdoc-openapi-starter-webmvc-ui                        |
 | -            | -    | org.projectlombok                                          |
 | -            | -    | io.jsonwebtoken                                            |

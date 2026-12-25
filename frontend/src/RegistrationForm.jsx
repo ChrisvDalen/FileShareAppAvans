@@ -61,7 +61,8 @@ export const RegistrationForm = (props) => {
                         onChange={e => setPassword(e.target.value)} />
                     <FormHelperText id="passwordText">Please choose a strong password</FormHelperText>
                 </FormControl>
-                <Box gap={2} sx={{
+                <Box sx={{
+                    gap: 2,
                     display: "flex",
                     margin: "auto"
                 }}>

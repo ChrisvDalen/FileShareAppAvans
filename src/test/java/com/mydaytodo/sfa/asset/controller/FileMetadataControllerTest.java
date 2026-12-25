@@ -1,7 +1,7 @@
 package com.mydaytodo.sfa.asset.controller;
 
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import com.mydaytodo.sfa.asset.model.db.File;
 import com.mydaytodo.sfa.asset.model.ServiceResponse;
 import com.mydaytodo.sfa.asset.service.FileServiceImpl;
@@ -54,7 +54,7 @@ public class FileMetadataControllerTest {
                 .build();
         serviceResponse.setData(file);
         serviceResponse.setStatus(HttpStatus.OK.value());
-        JacksonTester.initFields(this, new ObjectMapper());
+        JacksonTester.initFields(this, new JsonMapper());
         mockMvc = MockMvcBuilders.standaloneSetup(assetController)
                 .build();
     }

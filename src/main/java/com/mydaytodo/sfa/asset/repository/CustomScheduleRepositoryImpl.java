@@ -3,6 +3,7 @@ package com.mydaytodo.sfa.asset.repository;
 import com.amazonaws.services.dynamodbv2.AmazonDynamoDB;
 import com.amazonaws.services.dynamodbv2.datamodeling.DynamoDBMapper;
 import com.amazonaws.services.dynamodbv2.datamodeling.DynamoDBQueryExpression;
+import com.amazonaws.services.dynamodbv2.datamodeling.DynamoDBScanExpression;
 import com.amazonaws.services.dynamodbv2.model.AttributeValue;
 import com.amazonaws.services.dynamodbv2.model.AttributeValueUpdate;
 import com.amazonaws.services.dynamodbv2.model.UpdateItemRequest;
@@ -16,10 +17,11 @@ import com.mydaytodo.sfa.asset.config.AWSConfig;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 @Slf4j
 @Component
-public class CustomScheduleRepositoryImpl implements CustomScheduleRepository<Schedule, String> {
+public class CustomScheduleRepositoryImpl implements ScheduleRepository {
     @Autowired
     private AWSConfig AWSConfig;
     private DynamoDBMapper mapper = null;
@@ -30,6 +32,28 @@ public class CustomScheduleRepositoryImpl implements CustomScheduleRepository<Sc
         dynamoDB = AWSConfig.amazonDynamoDB();
         mapper = new DynamoDBMapper(dynamoDB);
     }
+
+    @Override
+    public Schedule save(Schedule schedule) {
+        mapper.save(schedule);
+        return schedule;
+    }
+
+    @Override
+    public Optional<Schedule> findById(String id) {
+        return Optional.ofNullable(mapper.load(Schedule.class, id));
+    }
+
+    @Override
+    public List<Schedule> findAll() {
+        return mapper.scan(Schedule.class, new DynamoDBScanExpression());
+    }
+
+    @Override
+    public void delete(Schedule schedule) {
+        mapper.delete(schedule);
+    }
+
     @Override
     public List<Schedule> getScheduleByUser(String username) {
         log.info("received Request to query user");

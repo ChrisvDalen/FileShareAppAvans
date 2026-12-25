@@ -1,4 +1,4 @@
-FROM node:18-bullseye-slim
+FROM node:26-trixie-slim
 
 WORKDIR /frontend
 COPY package.json package-lock.json ./

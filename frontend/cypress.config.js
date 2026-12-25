@@ -9,8 +9,9 @@ module.exports = defineConfig({
 
   component: {
     devServer: {
-      framework: "create-react-app",
+      framework: "react",
       bundler: "webpack",
+      webpackConfig: () => require("react-scripts/config/webpack.config")("development"),
     },
   },
 });

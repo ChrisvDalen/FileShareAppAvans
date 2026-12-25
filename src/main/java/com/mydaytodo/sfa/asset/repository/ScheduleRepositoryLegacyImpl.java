@@ -8,7 +8,6 @@ import com.mydaytodo.sfa.asset.config.AWSConfig;
 import com.mydaytodo.sfa.asset.model.ServiceResponse;
 import com.mydaytodo.sfa.asset.model.db.Schedule;
 import jakarta.annotation.PostConstruct;
-import lombok.Builder;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -19,7 +18,6 @@ import java.util.Map;
 
 @Component
 @Slf4j
-@Builder
 public class ScheduleRepositoryLegacyImpl {
 
     private AmazonDynamoDB dynamoDB;
